@@ -1,99 +1,227 @@
-# SithasoMPACharts skill for coding agents
+# ⚡ SithasoMPACharts-Skills
 
-This folder contains a source-grounded agent skill for designing, creating, styling, modifying and auditing native Android charts in B4A with SithasoMPACharts.
+> **Supercharge Claude Code, Antigravity, OpenCode, Codex & AI Coding Agents to build 100% native B4A (Android) charts with SithasoMPACharts.**
 
-## Core objective
+[![B4X Forum Thread](https://img.shields.io/badge/B4X_Forum-Thread_#172242-007ACC?style=flat&logo=android)](https://www.b4x.com/android/forum/threads/sithasompacharts-a-mpandroidchart-4-wrap.172242/)
+[![AI Coding Skills](https://img.shields.io/badge/AI_Skills-Write_Up_#172692-purple.svg)](https://www.b4x.com/android/forum/threads/how-i-built-and-tested-ai-coding-skills-for-sithasompacharts.172692/)
+[![Library Version](https://img.shields.io/badge/SithasoMPACharts-v10.20-blue.svg)](https://github.com/Mashiane/SithasoMPACharts)
+[![Chart Types](https://img.shields.io/badge/Chart_Types-11_Types-brightgreen.svg)](https://github.com/Mashiane/SithasoMPACharts)
+[![Demo Pack](https://img.shields.io/badge/Demo_Pack-133_Examples-orange.svg)](https://github.com/Mashiane/SithasoMPACharts/tree/main/demo)
 
-The skill is designed to let an AI agent create working chart implementations from a developer's requirements—even when no matching demo exists. The demos are optional reference implementations and API evidence, not mandatory templates.
+---
 
-## Required companion skill
+## 📖 Overview
 
-The upstream **B4X skill is a required companion** for B4X development, including B4A, B4i and B4J. It supplies general language, module, lifecycle and platform guidance; this skill supplies SithasoMPACharts-specific APIs and chart guidance. Install both in the same agent environment and load both in the session when using this chart library.
+**`SithasoMPACharts-Skills`** is the source-grounded AI coding-agent skill package for **[SithasoMPACharts](https://github.com/Mashiane/SithasoMPACharts)** (`v10.20`), the native Android MPAndroidChart `4.0.1` wrapper for **B4A** (Basic4android). It guides agents through chart selection, DataSet API construction, styling, interactivity, dashboard layout, API verification against the installed library XML, compilation, and Android runtime inspection.
 
-The companion supports multiple B4X targets, but SithasoMPACharts is currently a native Android B4A library. Do not infer B4i or B4J support from the companion skill; verify that the requested chart library supports the target platform.
+The skill enables an AI agent to design and build working B4A charts from natural-language requirements—even when no matching demo exists. The 133 demo modules (127 chart examples plus 6 chapter challenges) in the parent repository serve as optional reference evidence, not mandatory templates.
 
-Install the upstream B4X skill from [`Jerryk133/b4x-skill`](https://github.com/Jerryk133/b4x-skill), specifically its `skills/b4x` package. In Codex, it should be installed as `b4x` under the personal skills directory (normally `$CODEX_HOME/skills/b4x`). Keep both `b4x` and `sithasompacharts` installed. Use `b4x` for general B4X language, module, lifecycle and target-platform rules across B4A/B4i/B4J; use this skill for the SithasoMPACharts API and chart-specific rules. The chart library currently targets native Android B4A.
+---
 
-## Install
+## 🧭 Failure Modes and Guardrails
 
-This repository keeps the working copy in `skills/`; the packaged copy is `dist/skills/`. Install the package folder in your coding agent's skills directory as `sithasompacharts/`. The entry point is `SKILL.md`, and the `references/`, `evals/`, `agents/` and `tests/` folders must sit beside it. Also install the required `b4x` companion skill described above. Start a new agent session after installing either skill if it is not detected.
+| Dimension | Generic LLM (Without Skill) ❌ | With `SithasoMPACharts-Skills` ✅ |
+| :--- | :--- | :--- |
+| **Data API** | Invents JSON payloads or removed `SetData` / `SetSeries` / `SetOption` calls. | Uses the **DataSet API** exclusively (`BeginUpdate` → `AddDataSet` → `AddLabels` / `AddValues` / typed entries → `EndUpdate`). |
+| **Chart Reuse** | Re-initializes views, adds duplicate charts, or leaks stale series/limit lines. | Calls `Chart.ResetProperties` before reusing a chart instance across types or configurations. |
+| **API Accuracy** | Guesses MPAndroidChart Java method names that do not exist in B4A. | Verifies every property, constant, method, and event against `references/complete-api-dictionary.md` and the installed `SithasoMPACharts.xml`. |
+| **B4A Structure & JARs** | Omits `#AdditionalJar` directives, puts views in `Process_Globals`, or uses VB.NET/Java syntax. | Enforces B4A module rules (`Sub Process_Globals` + `Sub Globals`), `#AdditionalJar: mpChartLib` / `kotlin-stdlib-2.0.21`, and runnable project output. |
+| **Visual & Mobile UX** | Overlaps system bars, clips titles/subtitles, or renders unreadable dense ticks and tiny bubbles. | Measures safe insets, falls back to a B4A `Label` header when needed, checks `NormalizeBubbleSize` / `ForceLabels`, and verifies screenshots + `AndroidRuntime` LogCat. |
 
-## Guided development workflow
+---
 
-For substantial chart tasks, the skill follows six ordered stages:
+## 🎭 Guided Workflow & Operating Modes
 
-1. **Environment and project setup** — inspect B4A/library versions, installed XML, dependencies and project structure.
-2. **Requirements and rules** — understand the viewer's question, data semantics, units, series, scale, interactions and lifecycle.
-3. **Chart design and analytical architecture** — choose chart family, axes, datasets, formatting and mobile layout.
-4. **Implementation architecture** — plan B4A view ownership, data flow, initialization, callbacks, updates and cleanup.
-5. **Wrapper API and syntax verification** — verify exact signatures and version support; never infer B4A APIs from MPAndroidChart Java APIs.
-6. **Quality inspection and validation** — inspect code and, when available, compile, render and exercise runtime behavior.
+For substantial chart and dashboard tasks, the skill follows six ordered stages (`references/chart-construction-methodology.md`):
 
-See references/chart-construction-methodology.md for the full procedure and reusable specification/API-verification templates.
+1. **Environment and project setup** — inspect B4A/library versions, installed XML, `#AdditionalJar` dependencies, and project structure.
+2. **Requirements and rules** — capture the analytical question, units, series, scale, interactions, and lifecycle constraints.
+3. **Chart design and analytical architecture** — choose chart family, axes, datasets, formatting, and mobile layout.
+4. **Implementation architecture** — plan B4A view ownership, data flow, initialization, callbacks, updates, and cleanup.
+5. **Wrapper API and syntax verification** — verify exact B4A signatures and version gates; never infer from raw MPAndroidChart Java.
+6. **Quality inspection and validation** — review code and, when available, compile, launch on device/emulator, inspect LogCat, and review screenshots.
 
-## Operating modes
+### Operating Modes (`references/modes/`)
 
-- **Chart Architect:** translates a business question and data shape into an analytical chart specification.
-- **B4A Chart Developer:** implements the specification from first principles using verified wrapper APIs. Existing demos are optional evidence, not a required starting point.
-- **Chart Auditor:** checks API use, data integrity, analytical validity, mobile UX, lifecycle and performance.
+| Mode | File | Role |
+| :--- | :--- | :--- |
+| **Chart Architect** | `references/modes/chart-architect.md` | Translates a business question and data shape into an analytical chart specification. |
+| **B4A Chart Developer** | `references/modes/b4a-chart-developer.md` | Implements the specification from first principles using verified wrapper APIs. |
+| **Chart Auditor** | `references/modes/chart-auditor.md` | Audits API conformance, data integrity, mobile layout, lifecycle safety, and performance. |
 
-For a substantial dashboard, the preferred flow is Architect → Developer → Auditor. Small changes do not need all three modes.
+---
 
-## What the skill teaches
+## 💻 System & Toolchain Requirements
 
-- Creating charts independently from natural-language requirements.
-- Choosing chart types based on analytical purpose and data shape.
-- Using the 133 B4A demo modules (127 chart examples + 6 challenges) as optional reference material.
-- Using the DataSet API (`AddDataSet` → `AddLabels` / `AddValues`, plus the typed entry methods) and its update lifecycle.
-- Applying themes, axes, radial gauges, animation and touch interactions.
-- Building dashboards and mapping API/JSON data into datasets.
-- Checking version gates, dependencies and release packaging.
-- Auditing misleading visualizations, lifecycle risks and mobile chart usability.
+* **Target Platform:** Native Android APKs built with **B4A 12+** (`SithasoMPACharts` targets B4A/Android only; do not infer B4i or B4J support).
+* **Prerequisite Companion Skill (Required):**
+  * **[`Jerryk133/b4x-skill`](https://github.com/Jerryk133/b4x-skill)** (`b4x`) — provides foundational B4X language semantics, module/view lifecycle, Resumable Subs (`Sleep` / `Wait For`), and platform rules. Keep both `b4x` and `sithasompacharts` installed in the same agent environment.
+* **Required B4A Setup (`v10.20`):**
+  * `SithasoMPACharts.jar`, `SithasoMPACharts.xml`, `mpChartLib.jar`, and `kotlin-stdlib-2.0.21.jar` in your B4A Additional Libraries folder.
+  * `#AdditionalJar: mpChartLib` and `#AdditionalJar: kotlin-stdlib-2.0.21` in `Main`.
+* **Optional Verification Tooling:** Android SDK (`adb`), `B4ABuilder.exe`, and Python 3 (for running the evaluation harness in the parent source repository).
 
-## Evaluation
+---
 
-Two separate behavioral suites are provided:
+## 🚀 Quick Start & Installation
 
-- evals/evals.json - 16 regression cases for chart choice, DataSet-only API use, chart reuse, analytical integrity and lifecycle safety.
-- evals/independent-chart-creation.json — 12 independent creation prompts that prohibit using numbered demos as implementation templates.
+Install the prerequisite **`b4x`** companion skill and **`SithasoMPACharts-Skills`**. Start a new agent session after installing if the skill is not detected immediately.
 
-Both are evaluation specifications, not evidence that a model passed. Their procedures and scoring rubrics are documented beside each suite. B4A compilation and device testing must be recorded separately.
+### 1. Install via Claude Code Plugin Marketplace (Recommended)
 
-## Practical independent-creation challenge
+```bash
+# Step 1: Install prerequisite core B4X language & framework skill
+/plugin marketplace add Jerryk133/b4x-skill
+/plugin install b4x@b4x-marketplace
 
-A runnable B4A challenge/reference implementation is included in tests/b4a/IndependentEnergyDashboard.b4a, with its prompt, acceptance criteria and manual test procedure in tests/b4a/INDEPENDENT-ENERGY-DASHBOARD.md. It creates a three-chart renewable-energy dashboard without using a numbered demo module as its implementation template. The project compiles with B4ABuilder 14.20 as a debug APK; the user reported it ran well on 2026-11-21 (device/OS details not recorded).
+# Step 2: Register the SithasoMPACharts Skills marketplace source
+/plugin marketplace add Mashiane/SithasoMPACharts-Skills
 
-A second blind independent-creation project, tests/b4a/ClinicAppointmentDashboard.b4a, builds a three-chart clinic dashboard (daily appointments, department mix and no-show rate) from a fresh prompt. It compiles with B4ABuilder 14.20 and passed an Android 16/API 36 emulator check: all three charts rendered, scrolling worked, and LogCat was clean. The user also ran the seven-test `ChartSmokeTests` harness and reported a satisfactory pass, including the `ResetProperties` reuse check. The no-show chart uses `ValueAngle = -45` for its dense data labels and an unlabeled target line, because `AddLimitLine` pins its text to `RIGHT_TOP` and that text collided with the last value label. The canonical challenge prompt is in tests/b4a/CLINIC-APPOINTMENT-DASHBOARD.md; the design and build record are in tests/b4a/CLINIC-APPOINTMENT-DASHBOARD-IMPLEMENTATION.md.
-
-## Evaluation runner
-
-The repository-side runner validates both suites, prepares a clean-room workspace with only the skill and API evidence, and statically scans candidate code for the DataSet policy, chart-family/API requirements, unknown wrapper members and reuse handling.
-
-```text
-python tools/run_evals.py --validate
-python tools/run_evals.py --clean-room scratch/eval-cleanroom --force
-python tools/run_evals.py --score-all scratch/eval-cleanroom/submissions
+# Step 3: Install the SithasoMPACharts skills suite
+/plugin install sithasompacharts-skills@sithasompacharts-skills
 ```
 
-The generated 28-case scoring sheet is `evals/scoring-sheet.md`; the protocol is `evals/RUNNER.md`. Static checks are necessary but not sufficient; manual expected behaviors and compile/runtime evidence are recorded separately.
+---
 
-## Blind batch and design prompts
+### 2. Install via `skills` CLI (Claude Code, Antigravity, Codex, OpenCode, Cursor, etc.)
 
-- Blind evaluation batch 01 (dual-axis, realtime, radial KPI): `tests/b4a/BLIND-EVAL-BATCH-01.md`; results in `tests/b4a/BLIND-EVAL-BATCH-01-RESULTS.md`.
-- Blind evaluation batch 02 (scatter, bubble, candlestick): `tests/b4a/BLIND-EVAL-BATCH-02.md`; results in `tests/b4a/BLIND-EVAL-BATCH-02-RESULTS.md`.
-- Blind evaluation batch 03 (radar, pie integrity, dashboard): `tests/b4a/BLIND-EVAL-BATCH-03.md`; results in `tests/b4a/BLIND-EVAL-BATCH-03-RESULTS.md`.
-- Blind evaluation batch 04 (basic line, grouped series, horizontal ranking): `tests/b4a/BLIND-EVAL-BATCH-04.md`; results in `tests/b4a/BLIND-EVAL-BATCH-04-RESULTS.md`.
-- Current framework/skill gap analysis: `tests/b4a/SKILLS-GAP-ANALYSIS-2026-11-23.md` (Visual Designer tests excluded by user direction).
-- Current Android runtime evidence: `tests/b4a/RUNTIME-VALIDATION-2026-11-23.md`.
-- Design-prompt chart process (chart-bearing prompts adapted from a mobile-design example set): `tests/b4a/design-prompts/README.md`. This is a separate design-to-chart exercise, not part of the 28-case behavioral suite.
-- First design result (finance donut): `tests/b4a/DESIGN-PROMPT-CHARTS-RESULTS.md`. It compiles and runs; the center-text and custom-legend pitfalls are documented.
+```bash
+# Install prerequisite B4X companion skill
+npx skills add Jerryk133/b4x-skill --skill b4x -g
 
-## B4X module and syntax reference
+# Install SithasoMPACharts skill globally
+npx skills add Mashiane/SithasoMPACharts-Skills --skill sithasompacharts -g
+```
 
-`references/b4a-module-structure.md` covers the B4A rules that now gate chart code: both Activity globals blocks, views in `Sub Globals`, `Type` placement, `ScrollView.Initialize` height, initialized collections, reserved words and safe areas. It is adapted from `Jerryk133/b4x-skill` (MIT) and the compiler/runtime evidence from batch 02.
+---
 
-## Source/version scope
+### 3. Manual Installation (Project-Level or Global)
 
-The handbook supplied with the repository targets SithasoMPACharts v10.20, B4A 12+ and MPAndroidChart 4.0.1. Always verify the installed library XML and Chart.GetVersion before using version-specific APIs.
+#### Option A: Plugin Directory (Claude Code / Antigravity)
 
-The skill does not claim that its examples have been compiled as part of this documentation publication.
+```bash
+# Current workspace / project (Claude Code):
+git clone https://github.com/Mashiane/SithasoMPACharts-Skills.git .claude/plugins/sithasompacharts-skills
+
+# Global for Claude Code:
+git clone https://github.com/Mashiane/SithasoMPACharts-Skills.git ~/.claude/plugins/sithasompacharts-skills
+
+# Global for Antigravity / Gemini:
+git clone https://github.com/Mashiane/SithasoMPACharts-Skills.git ~/.gemini/config/plugins/sithasompacharts-skills
+```
+
+#### Option B: Direct Skill Folder Copy (`skills/sithasompacharts/`)
+
+Copy `skills/sithasompacharts/` from this repository into your agent's skills directory:
+
+| AI Agent | Project-Level Path | Global User Path |
+| :--- | :--- | :--- |
+| **Claude Code** | `.claude/skills/sithasompacharts/` | `~/.claude/skills/sithasompacharts/` |
+| **Antigravity / Gemini** | `.agents/skills/sithasompacharts/` | `~/.agents/skills/sithasompacharts/` |
+| **OpenAI Codex** | `.agents/skills/sithasompacharts/` | `$CODEX_HOME/skills/sithasompacharts/` (`~/.codex/skills/sithasompacharts/`) |
+| **OpenCode** | `.opencode/skills/sithasompacharts/` | `~/.config/opencode/skills/sithasompacharts/` |
+
+---
+
+## ⚡ Practical Walkthrough: From Prompt to Native B4A Chart
+
+### 1. Developer Prompt
+
+> *"Create a B4A line chart tracking Jan–Jun monthly electricity usage in kWh with bottom X labels, clean styling, and no overlapping point labels."*
+
+### 2. Reference-Grounded B4A Implementation (`sithasompacharts`)
+
+The agent verifies `SithasoMPACharts` `v10.20` defaults (`ChartType` defaults to `CHART_LINE`; `XAxisPosition` defaults to `XAXIS_TOP`; `DrawValues` defaults to `True`), declares the required `#AdditionalJar` directives in `Main`, and builds the chart using the DataSet API:
+
+```basic
+' In Main.b4a Project Attributes:
+'   #AdditionalJar: mpChartLib
+'   #AdditionalJar: kotlin-stdlib-2.0.21
+
+Chart.BeginUpdate
+Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+Chart.DrawValues = False
+Chart.YTitle = "kWh"
+Chart.LineWidth = 3
+Chart.DrawXGrid = False
+Chart.AxisMinimum = 0
+Chart.AxisMaximum = 600
+Chart.AvoidFirstLastClipping = True
+
+Dim HomeUse As Int = Chart.AddDataSet("Home use", Colors.RGB(35, 103, 116))
+Chart.AddLabels(Array As String("Jan", "Feb", "Mar", "Apr", "May", "Jun"))
+Chart.AddValues(HomeUse, Array As Double(426, 398, 411, 452, 481, 459))
+Chart.EndUpdate
+```
+
+---
+
+## 📂 Repository Directory Structure
+
+```text
+sithasompacharts-skills/
+├── .claude-plugin/
+│   ├── marketplace.json                      # Claude Code marketplace manifest
+│   └── plugin.json                           # Claude Code plugin manifest
+├── plugin.json                               # Plugin metadata
+├── README.md                                 # Installation & skill overview
+└── skills/
+    └── sithasompacharts/
+        ├── SKILL.md                          # Master entry point & DataSet-only rules
+        ├── agents/
+        │   └── openai.yaml                   # Codex / OpenAI agent metadata
+        └── references/
+            ├── axes-and-formatting.md        # X/Y axes, limit lines, prefixes & labels
+            ├── b4a-module-structure.md       # B4A Globals, Types, Views & safe-area rules
+            ├── chart-construction-methodology.md # 6-stage workflow & verification templates
+            ├── chart-selection.md            # Choosing among the 11 chart types
+            ├── charting-skills-research.md   # Design principles & visual integrity notes
+            ├── complete-api-dictionary.md    # Full 250 designer props, 684 methods, 131 constants
+            ├── dataset-api-cookbook.md       # DataSet recipes across all chart families
+            ├── example-index.md              # Index of the 133 demo & challenge modules
+            ├── handbook-api-catalog.md       # Concise API catalog aligned with the book
+            ├── interactions.md               # Zoom, pan, markers, animations & touch events
+            ├── production-workflows.md       # Dashboards, API mapping, ProGuard & export
+            ├── professional-chart-review.md  # Pre-ship & visual QA review checklist
+            ├── radial-and-gauges.md          # Pie, donut, polar area, radar & radial rings
+            ├── themes.md                     # All 7 built-in themes & override ordering
+            ├── troubleshooting.md            # Common build, layout & runtime fixes
+            ├── verified-api-patterns.md      # Verified wrapper patterns & version gates
+            └── modes/
+                ├── chart-architect.md        # Analytical specification mode
+                ├── b4a-chart-developer.md    # First-principles B4A implementation mode
+                └── chart-auditor.md          # Conformance & visual audit mode
+```
+
+---
+
+## 🧪 Evaluation & Verification (Parent Authoring Repo)
+
+In the [parent authoring repository](https://github.com/Mashiane/SithasoMPACharts), two behavioral suites and static gates validate skill guidance against `SithasoMPACharts` `v10.20`:
+
+* **`evals/evals.json`** — `16` regression cases covering chart choice, DataSet-only API usage, `ResetProperties` reuse, analytical integrity, and lifecycle safety.
+* **`evals/independent-chart-creation.json`** — `12` independent creation prompts prohibiting numbered demos as templates (all `12` runnable B4A test projects verified against `v10.20` on `emulator-5554` with `0` `AndroidRuntime` LogCat errors).
+
+```bash
+python tools/run_evals.py --validate
+python tools/check_skill_api.py
+python tools/check_redundant_defaults.py
+```
+
+---
+
+## 🔗 Related Content
+
+* **[SithasoMPACharts-Skills (This Repository)](https://github.com/Mashiane/SithasoMPACharts-Skills)** — Dedicated AI coding-agent skill repository
+* **[SithasoMPACharts (Parent Repository)](https://github.com/Mashiane/SithasoMPACharts)** — Demo app (`133` examples), developer guide (`PDF`/`EPUB`/`DOCX`), and 12 skill test projects
+* **[B4X Forum Thread: SithasoMPACharts](https://www.b4x.com/android/forum/threads/sithasompacharts-a-mpandroidchart-4-wrap.172242/)**
+* **[B4X Forum Write-Up: How I Built and Tested AI Coding Skills for SithasoMPACharts](https://www.b4x.com/android/forum/threads/how-i-built-and-tested-ai-coding-skills-for-sithasompacharts.172692/)**
+* **[Jerryk133/b4x-skill (Required Prerequisite)](https://github.com/Jerryk133/b4x-skill)** — Foundational B4X skill for AI coding agents
+* **[Mashiane/B4XDaisyUIKit-Skills](https://github.com/Mashiane/B4XDaisyUIKit-Skills)** — Companion B4A native UI skill suite
+
+---
+
+## 📄 Credits & License
+
+* **Author:** Anele Mbanga (Mashy) / [Mashiane](https://github.com/Mashiane)
+* **MPAndroidChart (`4.0.1`):** Developed by Philipp Jahoda and contributors ([Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)).

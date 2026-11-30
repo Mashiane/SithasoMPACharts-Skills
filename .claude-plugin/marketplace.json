@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "sithasompacharts-skills",
+  "description": "Native Android charting skill suite for B4A powered by SithasoMPACharts.",
+  "owner": {
+    "name": "Mashiane",
+    "url": "https://github.com/Mashiane/SithasoMPACharts-Skills"
+  },
+  "plugins": [
+    {
+      "name": "sithasompacharts-skills",
+      "description": "Design, build, style, verify, and audit native Android charts in B4A using SithasoMPACharts.",
+      "version": "10.20",
+      "source": "./",
+      "category": "developer-tools"
+    }
+  ]
+}

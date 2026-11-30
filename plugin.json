@@ -1,0 +1,23 @@
+{
+  "name": "sithasompacharts-skills",
+  "version": "10.20",
+  "description": "Source-grounded native Android charting skill for B4A powered by SithasoMPACharts (MPAndroidChart 4.0.1 wrapper). Covers DataSet API construction, 11 chart types, 7 themes, interactions, dashboard layout, API verification, and Android runtime checks.",
+  "author": {
+    "name": "Mashiane",
+    "url": "https://github.com/Mashiane/SithasoMPACharts-Skills"
+  },
+  "homepage": "https://github.com/Mashiane/SithasoMPACharts-Skills",
+  "repository": "https://github.com/Mashiane/SithasoMPACharts-Skills",
+  "license": "MIT",
+  "keywords": [
+    "b4x",
+    "b4a",
+    "sithasompacharts",
+    "mpandroidchart",
+    "charts",
+    "data-visualization",
+    "android",
+    "native",
+    "skills"
+  ]
+}
