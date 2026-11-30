@@ -20,13 +20,13 @@ The skill enables an AI agent to design and build working B4A charts from natura
 
 ## 🧭 Failure Modes and Guardrails
 
-| Dimension | Generic LLM (Without Skill) ❌ | With `SithasoMPACharts-Skills` ✅ |
-| :--- | :--- | :--- |
-| **Data API** | Invents JSON payloads or removed `SetData` / `SetSeries` / `SetOption` calls. | Uses the **DataSet API** exclusively (`BeginUpdate` → `AddDataSet` → `AddLabels` / `AddValues` / typed entries → `EndUpdate`). |
-| **Chart Reuse** | Re-initializes views, adds duplicate charts, or leaks stale series/limit lines. | Calls `Chart.ResetProperties` before reusing a chart instance across types or configurations. |
-| **API Accuracy** | Guesses MPAndroidChart Java method names that do not exist in B4A. | Verifies every property, constant, method, and event against `references/complete-api-dictionary.md` and the installed `SithasoMPACharts.xml`. |
-| **B4A Structure & JARs** | Omits `#AdditionalJar` directives, puts views in `Process_Globals`, or uses VB.NET/Java syntax. | Enforces B4A module rules (`Sub Process_Globals` + `Sub Globals`), `#AdditionalJar: mpChartLib` / `kotlin-stdlib-2.0.21`, and runnable project output. |
-| **Visual & Mobile UX** | Overlaps system bars, clips titles/subtitles, or renders unreadable dense ticks and tiny bubbles. | Measures safe insets, falls back to a B4A `Label` header when needed, checks `NormalizeBubbleSize` / `ForceLabels`, and verifies screenshots + `AndroidRuntime` LogCat. |
+| Dimension                      | Generic LLM (Without Skill) ❌                                                                      | With `SithasoMPACharts-Skills` ✅                                                                                                                                             |
+| :----------------------------- | :-------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Data API**             | Invents JSON payloads or removed `SetData` / `SetSeries` / `SetOption` calls.                 | Uses the **DataSet API** exclusively (`BeginUpdate` → `AddDataSet` → `AddLabels` / `AddValues` / typed entries → `EndUpdate`).                               |
+| **Chart Reuse**          | Re-initializes views, adds duplicate charts, or leaks stale series/limit lines.                     | Calls `Chart.ResetProperties` before reusing a chart instance across types or configurations.                                                                                 |
+| **API Accuracy**         | Guesses MPAndroidChart Java method names that do not exist in B4A.                                  | Verifies every property, constant, method, and event against `references/complete-api-dictionary.md` and the installed `SithasoMPACharts.xml`.                              |
+| **B4A Structure & JARs** | Omits `#AdditionalJar` directives, puts views in `Process_Globals`, or uses VB.NET/Java syntax. | Enforces B4A module rules (`Sub Process_Globals` + `Sub Globals`), `#AdditionalJar: mpChartLib` / `kotlin-stdlib-2.0.21`, and runnable project output.                  |
+| **Visual & Mobile UX**   | Overlaps system bars, clips titles/subtitles, or renders unreadable dense ticks and tiny bubbles.   | Measures safe insets, falls back to a B4A `Label` header when needed, checks `NormalizeBubbleSize` / `ForceLabels`, and verifies screenshots + `AndroidRuntime` LogCat. |
 
 ---
 
@@ -43,11 +43,11 @@ For substantial chart and dashboard tasks, the skill follows six ordered stages 
 
 ### Operating Modes (`references/modes/`)
 
-| Mode | File | Role |
-| :--- | :--- | :--- |
-| **Chart Architect** | `references/modes/chart-architect.md` | Translates a business question and data shape into an analytical chart specification. |
-| **B4A Chart Developer** | `references/modes/b4a-chart-developer.md` | Implements the specification from first principles using verified wrapper APIs. |
-| **Chart Auditor** | `references/modes/chart-auditor.md` | Audits API conformance, data integrity, mobile layout, lifecycle safety, and performance. |
+| Mode                          | File                                        | Role                                                                                      |
+| :---------------------------- | :------------------------------------------ | :---------------------------------------------------------------------------------------- |
+| **Chart Architect**     | `references/modes/chart-architect.md`     | Translates a business question and data shape into an analytical chart specification.     |
+| **B4A Chart Developer** | `references/modes/b4a-chart-developer.md` | Implements the specification from first principles using verified wrapper APIs.           |
+| **Chart Auditor**       | `references/modes/chart-auditor.md`       | Audits API conformance, data integrity, mobile layout, lifecycle safety, and performance. |
 
 ---
 
@@ -110,16 +110,16 @@ git clone https://github.com/Mashiane/SithasoMPACharts-Skills.git ~/.claude/plug
 git clone https://github.com/Mashiane/SithasoMPACharts-Skills.git ~/.gemini/config/plugins/sithasompacharts-skills
 ```
 
-#### Option B: Direct Skill Folder Copy (`skills/sithasompacharts/`)
+#### Option B: Direct Skill Folder Copy (`skills/`)
 
-Copy `skills/sithasompacharts/` from this repository into your agent's skills directory:
+Copy the `skills/` folder from this repository as `sithasompacharts/` into your agent's skills directory:
 
-| AI Agent | Project-Level Path | Global User Path |
-| :--- | :--- | :--- |
-| **Claude Code** | `.claude/skills/sithasompacharts/` | `~/.claude/skills/sithasompacharts/` |
-| **Antigravity / Gemini** | `.agents/skills/sithasompacharts/` | `~/.agents/skills/sithasompacharts/` |
-| **OpenAI Codex** | `.agents/skills/sithasompacharts/` | `$CODEX_HOME/skills/sithasompacharts/` (`~/.codex/skills/sithasompacharts/`) |
-| **OpenCode** | `.opencode/skills/sithasompacharts/` | `~/.config/opencode/skills/sithasompacharts/` |
+| AI Agent                       | Project-Level Path                     | Global User Path                                                                 |
+| :----------------------------- | :------------------------------------- | :------------------------------------------------------------------------------- |
+| **Claude Code**          | `.claude/skills/sithasompacharts/`   | `~/.claude/skills/sithasompacharts/`                                           |
+| **Antigravity / Gemini** | `.agents/skills/sithasompacharts/`   | `~/.agents/skills/sithasompacharts/`                                           |
+| **OpenAI Codex**         | `.agents/skills/sithasompacharts/`   | `$CODEX_HOME/skills/sithasompacharts/` (`~/.codex/skills/sithasompacharts/`) |
+| **OpenCode**             | `.opencode/skills/sithasompacharts/` | `~/.config/opencode/skills/sithasompacharts/`                                  |
 
 ---
 
@@ -166,31 +166,30 @@ sithasompacharts-skills/
 ├── plugin.json                               # Plugin metadata
 ├── README.md                                 # Installation & skill overview
 └── skills/
-    └── sithasompacharts/
-        ├── SKILL.md                          # Master entry point & DataSet-only rules
-        ├── agents/
-        │   └── openai.yaml                   # Codex / OpenAI agent metadata
-        └── references/
-            ├── axes-and-formatting.md        # X/Y axes, limit lines, prefixes & labels
-            ├── b4a-module-structure.md       # B4A Globals, Types, Views & safe-area rules
-            ├── chart-construction-methodology.md # 6-stage workflow & verification templates
-            ├── chart-selection.md            # Choosing among the 11 chart types
-            ├── charting-skills-research.md   # Design principles & visual integrity notes
-            ├── complete-api-dictionary.md    # Full 250 designer props, 684 methods, 131 constants
-            ├── dataset-api-cookbook.md       # DataSet recipes across all chart families
-            ├── example-index.md              # Index of the 133 demo & challenge modules
-            ├── handbook-api-catalog.md       # Concise API catalog aligned with the book
-            ├── interactions.md               # Zoom, pan, markers, animations & touch events
-            ├── production-workflows.md       # Dashboards, API mapping, ProGuard & export
-            ├── professional-chart-review.md  # Pre-ship & visual QA review checklist
-            ├── radial-and-gauges.md          # Pie, donut, polar area, radar & radial rings
-            ├── themes.md                     # All 7 built-in themes & override ordering
-            ├── troubleshooting.md            # Common build, layout & runtime fixes
-            ├── verified-api-patterns.md      # Verified wrapper patterns & version gates
-            └── modes/
-                ├── chart-architect.md        # Analytical specification mode
-                ├── b4a-chart-developer.md    # First-principles B4A implementation mode
-                └── chart-auditor.md          # Conformance & visual audit mode
+    ├── SKILL.md                              # Master entry point & DataSet-only rules
+    ├── agents/
+    │   └── openai.yaml                       # Codex / OpenAI agent metadata
+    └── references/
+        ├── axes-and-formatting.md            # X/Y axes, limit lines, prefixes & labels
+        ├── b4a-module-structure.md           # B4A Globals, Types, Views & safe-area rules
+        ├── chart-construction-methodology.md # 6-stage workflow & verification templates
+        ├── chart-selection.md                # Choosing among the 11 chart types
+        ├── charting-skills-research.md       # Design principles & visual integrity notes
+        ├── complete-api-dictionary.md        # Full 250 designer props, 684 methods, 131 constants
+        ├── dataset-api-cookbook.md           # DataSet recipes across all chart families
+        ├── example-index.md                  # Index of the 133 demo & challenge modules
+        ├── handbook-api-catalog.md           # Concise API catalog aligned with the book
+        ├── interactions.md                   # Zoom, pan, markers, animations & touch events
+        ├── production-workflows.md           # Dashboards, API mapping, ProGuard & export
+        ├── professional-chart-review.md      # Pre-ship & visual QA review checklist
+        ├── radial-and-gauges.md              # Pie, donut, polar area, radar & radial rings
+        ├── themes.md                         # All 7 built-in themes & override ordering
+        ├── troubleshooting.md                # Common build, layout & runtime fixes
+        ├── verified-api-patterns.md          # Verified wrapper patterns & version gates
+        └── modes/
+            ├── chart-architect.md            # Analytical specification mode
+            ├── b4a-chart-developer.md        # First-principles B4A implementation mode
+            └── chart-auditor.md              # Conformance & visual audit mode
 ```
 
 ---
