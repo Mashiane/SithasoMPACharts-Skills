@@ -217,6 +217,7 @@ python tools/check_redundant_defaults.py
 * **[B4X Forum Thread: SithasoMPACharts](https://www.b4x.com/android/forum/threads/sithasompacharts-a-mpandroidchart-4-wrap.172242/)**
 * **[B4X Forum Write-Up: How I Built and Tested AI Coding Skills for SithasoMPACharts](https://www.b4x.com/android/forum/threads/how-i-built-and-tested-ai-coding-skills-for-sithasompacharts.172692/)**
 * **[Jerryk133/b4x-skill (Required Prerequisite)](https://github.com/Jerryk133/b4x-skill)** — Foundational B4X skill for AI coding agents
+* **[Mashiane/Sithaso-B4XDaisy-UIKit---Native-Android-Components-inspired-by-DaisyUI](https://github.com/Mashiane/Sithaso-B4XDaisy-UIKit---Native-Android-Components-inspired-by-DaisyUI)** — Native Android B4A UI component library inspired by DaisyUI
 * **[Mashiane/B4XDaisyUIKit-Skills](https://github.com/Mashiane/B4XDaisyUIKit-Skills)** — Companion B4A native UI skill suite
 
 ---
