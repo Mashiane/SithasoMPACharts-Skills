@@ -95,6 +95,14 @@ Touch matrix for common dashboard layouts:
 | Horizontal pan only | True | True | True | False | True | False | True |
 | Realtime streaming | False | True | True | False | False | False | True |
 
+### Point-count readability and performance cutoffs
+
+| Visible points | Values & markers | Zoom/pan & decimation |
+|---|---|---|
+| ≤ 12 | `DrawValues = True` if uncrowded; `AllowZoom = False` | Keep static inside a `ScrollView` (`Chart.DisableScroll`) |
+| 13–60 | `DrawValues = False`; use `PillMarkerEnabled = True` + `ValueSelected` on tap | `SetVisibleXRangeMaximum` + horizontal pan when dense |
+| > 60 (or dense telemetry) | `DrawValues = False`; `SetDataSetShowPoints(DS, False)` | Enable `DecimationEnabled = True` and/or cap `MaxVisiblePoints` |
+
 A chart inside a parent `ScrollView` should usually set `Chart.DisableScroll` (or `AllowZoom = False` and `DragEnabled = False`) so vertical drags reach the parent. If the chart is purely decorative, `TouchEnabled = False` is the strongest option.
 
 ## Zoom, pan and viewport

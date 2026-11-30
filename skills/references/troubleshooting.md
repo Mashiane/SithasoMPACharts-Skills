@@ -31,6 +31,14 @@
 29. A radar request for `AxisMaximum = 100` may still render a larger auto range (0–150 was observed); verify the axis labels at runtime and do not claim 0–100 without seeing them.
 30. A pie/donut default legend includes the dataset name; custom category entries are additional. Hide the chart legend or label the group entry so the series name does not look like a sixth category.
 
+## Analytical and dashboard troubleshooting
+
+- **KPI card disagrees with chart total:** align period boundaries, filter predicates and normalization (for example, monthly vs daily proration) in one data-mapping routine, and display the formula or period scope in the subtitle rather than rounding values with `CInt`.
+- **Directional color inversion ("down is good"):** for metrics where lower values mean improvement (error rate, churn, latency, response time), do not color downward deltas red. Pair color with explicit arrows (`▼`/`▲`) or text status so state never relies on red/green hue alone.
+- **Dashboard is green while users experience issues:** technical availability metrics (uptime, CPU) can stay green while user-facing quality degrades. Pair resource metrics with user-perceived indicators (latency percentiles, task failures, queue wait) on operational screens.
+- **Threshold and alert fatigue on gauges/live charts:** static arbitrary limits cause constant visual alarms. Calibrate `AddLimitLinePosition` / gauge zones to a documented baseline or target, and place labels on the non-colliding corner.
+- **Dual-axis visual correlation trap:** overlapping two unrelated scales creates false correlation. Verify both units are justified, remember v10.20 shares one `YTitle`/`AxisMinimum`/`AxisMaximum`, and split into two aligned single-scale charts when scales differ materially.
+
 ## Evidence boundaries
 
 The handbook targets v10.20 / B4A 12+ / MPAndroidChart 4.0.1. The demo registration order maps the 133 pack modules (127 chart examples + 6 challenges) to their source files. The source audit inspected examples 001–054, specialized examples 109–127, challenges 01–06, and representative theme modules; not every theme module was individually audited. No compilation/runtime validation is implied by this skill.

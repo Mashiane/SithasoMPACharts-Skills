@@ -71,10 +71,13 @@ For a customer-facing chart or when the prompt emphasizes polish, apply the [Pro
 - Avoid 3D effects, unnecessary gradients, excessive slice counts and decorative chart chrome.
 - Prefer direct labels or a clear legend when series identification would otherwise require repeated color decoding.
 - Ensure color is not the only carrier of meaning. Consider contrast and color-vision deficiencies; verify available wrapper properties before using them.
+- **Shared normalization across comparable panels:** side-by-side or stacked charts comparing the same measure across cohorts, periods or regions must share explicit `AxisMinimum`/`AxisMaximum`, `Decimals`, `AxisPrefix`/`AxisSuffix` and consistent series `Palette` assignments. Do not let independent auto-scaling distort cross-panel comparison.
+- **Statistical bounds and aggregation:** when plotting error bounds, target bands or smoothed trends, state whether intervals represent data spread (SD/min-max) or estimate uncertainty (SE/CI), disclose sample size `n`, and remember the wrapper renders precomputed values rather than computing statistical inference.
 
 ## Mobile-specific design
 
 - Optimize for a narrow portrait viewport first unless the user says otherwise.
+- **Dashboard vertical hierarchy:** for multi-chart operational or executive B4A dashboards, order vertically from **3–5 headline KPI cards** (value + delta + unit/period) to **primary trends** (using Rate/Errors/Duration or Utilization/Saturation/Errors framing for telemetry) down to **category comparisons or detail breakdowns**.
 - Keep title, subtitle, plot and legend within a sensible vertical budget.
 - Use horizontal bars or concise labels rather than forcing dense rotated labels onto a phone.
 - Do not assume a desktop dashboard layout scales down cleanly.

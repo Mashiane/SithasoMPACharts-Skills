@@ -397,6 +397,31 @@ Chart.RemoveSeries(1)       ' remove series 1
 Chart.RemoveDataSet(1)      ' remove dataset 1
 ```
 
+### 17. Preserve missing-observation gaps (do not zero-fill)
+
+`AddValues` converts non-numeric values (`Null`, `""`) to `0`, and `IgnoreZero = True` skips zero entries inside one dataset so a line chart still connects across the gap. When an observation is missing (not zero), split contiguous observed runs into separate datasets sharing one color and place post-gap entries at their true X index with `AddDataSetEntry`:
+
+```basic
+Dim SeriesColor As Int = Colors.RGB(21, 101, 192)
+Chart.BeginUpdate
+Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+Chart.DrawValues = False
+Chart.LegendEnabled = Chart.LEGEND_HIDE
+Chart.AddLabels(Array As String("Mon", "Tue", "Wed", "Thu", "Fri"))
+
+Dim Seg1 As Int = Chart.AddDataSet("Sensor", SeriesColor)
+Chart.AddDataSetEntry(Seg1, 0, 12.4)
+Chart.AddDataSetEntry(Seg1, 1, 14.1)
+
+' Wed (index 2) is missing; start a second segment at X = 3 so the gap stays open
+Dim Seg2 As Int = Chart.AddDataSet("Sensor (cont.)", SeriesColor)
+Chart.AddDataSetEntry(Seg2, 3, 15.8)
+Chart.AddDataSetEntry(Seg2, 4, 16.2)
+Chart.EndUpdate
+```
+
+Use `LegendEnabled = Chart.LEGEND_HIDE` (or a host caption) so the split segments do not appear as two distinct series in the legend. Keep `IgnoreZero = False` unless genuine zero readings are intentionally suppressed.
+
 ## Common mistakes
 
 - Forgetting that `AddDataSet` returns the index; later calls need it.

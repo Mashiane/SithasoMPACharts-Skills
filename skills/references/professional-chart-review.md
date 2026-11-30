@@ -34,12 +34,14 @@ Use B4A host labels for title/subtitle when the wrapper's title rendering is mis
 - Remove chart chrome that does not help reading: heavy borders, dense grid lines, unnecessary gradients, shadows, decorative icons and redundant labels.
 - Protect plot area. A screen can have a polished header and still fail if the data region becomes too short, labels become tiny, or the legend dominates it.
 - Prefer clear spacing and alignment over extra decoration. Avoid placing navigation controls, explanatory copy and the legend in one crowded strip.
+- On multi-chart screens, enforce a clear visual hierarchy (headline KPIs -> primary trend -> breakdown/detail) and limit top-level KPI cards to 3–5 per viewport so charts retain readable height.
 
 Use only visual properties supported by the installed wrapper. If a theme is applied, apply it before explicit overrides and verify its behavior for the chosen chart family. Do not assume a theme gallery demonstrates every combination.
 
 ## Verify the analytical reading
 
 - Titles and axis captions state the measure, unit and time/category scope as needed.
+- Comparable charts measuring the same quantity across segments or panels share explicit `AxisMinimum`/`AxisMaximum`, `Decimals`, `AxisPrefix`/`AxisSuffix` and series color roles rather than relying on per-chart auto-scaling.
 - Avoid redundant axis captions when tick labels and nearby context already identify the dimension. In SithasoMPACharts v10.20, the separate XTitle host label is placed after the chart view; with a bottom legend, this puts the X title below that legend. Omit a redundant XTitle on a phone chart, or choose a verified legend placement that gives an essential X title a clear relationship to its tick labels. Keep the Y title beside the appropriate axis and inspect the final order in the screenshot.
 - Bar/column comparisons use an honest baseline; bounded measures use a domain matching their semantics (for example, a score defined from 0 to 100 should not silently extend to 150).
 - Labels and ticks are sparse enough to read without hiding important categories. Use a horizontal bar chart for long ranked labels when appropriate; do not solve crowding only by shrinking text.

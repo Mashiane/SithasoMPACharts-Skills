@@ -64,7 +64,7 @@ Production adaptation requirements:
 
 ## Export and release
 
-The handbook includes bitmap/download export recipes (`GetBitmap`, `GetBitmapWH`, `SaveToGallery`, `SaveToGalleryEx`, `SaveToDownloads`, `SaveToPath`, `ViewImage`) and ProGuard/R8 release packaging. Before shipping:
+The handbook includes bitmap/download export recipes (`GetBitmap`, `GetBitmapWH`, `SaveToGallery`, `SaveToGalleryEx`, `SaveToDownloads`, `SaveToPath`, `ViewImage`) and ProGuard/R8 release packaging. `GetBitmap` allocates an `ARGB_8888` bitmap at the view's pixel dimensions and `GetBitmapWH` clamps to `4096` px per side; when exporting multiple dashboard charts, write/compress each bitmap and release references sequentially rather than holding multiple full-resolution bitmaps in memory. Before shipping:
 1. check the required JAR dependencies in the repository README;
 2. apply the keep rules supplied with the distribution;
 3. build and test a minified release, not just a debug build;

@@ -34,5 +34,6 @@ Choose a chart to answer a question, not because a chart looks attractive. First
 - Do not use radar for precise value reading; use it for multivariate profiles.
 - Do not use a line chart for unordered categories.
 - Do not convert numeric scatter X coordinates into category labels unless the analytical meaning is categorical.
+- When showing distribution or uncertainty (for example binned counts in `CHART_COLUMN`, min/max/quartile ranges via `CHART_CANDLE`, or precomputed upper/lower bounds in `CHART_COMBO`), state whether intervals represent data spread (SD/range) or estimate uncertainty (SE/CI) along with sample size `n`; the wrapper renders precomputed values rather than computing KDE or statistical inference.
 
 Once selected, inspect the matching module. This table is a routing aid, not an API specification.
