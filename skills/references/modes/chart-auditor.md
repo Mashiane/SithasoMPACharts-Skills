@@ -4,6 +4,8 @@
 
 Review an existing SithasoMPACharts implementation for API correctness, data integrity, analytical validity, mobile usability, performance and lifecycle safety. Prioritize defects by impact and provide evidence for each finding. Apply the same audit standard whether code originated from a demo adaptation or an independent implementation.
 
+For bounded visual critique (`audit` / `polish` / `review` / `distill`, max 3 material findings), v10.20 default traps, `B4XDaisyCard` / `B4XDaisyPageScroll` embedding rules, and the 0–4 Visual Quality Gate, also apply [Chart craft, B4XDaisyUIKit embedding & anti-slop review](../chart-craft-and-anti-slop.md).
+
 ## Audit sequence
 
 ### 1. Establish target environment

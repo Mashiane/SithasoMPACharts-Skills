@@ -173,6 +173,7 @@ sithasompacharts-skills/
         ├── axes-and-formatting.md            # X/Y axes, limit lines, prefixes & labels
         ├── b4a-module-structure.md           # B4A Globals, Types, Views & safe-area rules
         ├── chart-construction-methodology.md # 6-stage workflow & verification templates
+        ├── chart-craft-and-anti-slop.md      # Creative brief, DaisyUIKit embedding, default traps & 0–4 gate
         ├── chart-selection.md                # Choosing among the 11 chart types
         ├── charting-skills-research.md       # Design principles & visual integrity notes
         ├── complete-api-dictionary.md        # Full 250 designer props, 684 methods, 131 constants

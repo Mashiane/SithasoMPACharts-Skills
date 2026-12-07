@@ -160,7 +160,7 @@ For substantial chart creation tasks, follow the six stages in [Independent char
 5. **Wrapper API and syntax verification:** verify each member's exact signature, type, version gate and wrapper exposure.
 6. **Quality inspection and validation:** inspect source, compile, render and exercise runtime/lifecycle behavior when tools are available.
 
-For chart requests where visual quality matters, also use [Professional chart review](references/professional-chart-review.md). It defines the presentation and screenshot review expected beyond API correctness and a successful render.
+For chart requests where visual quality matters, also use [Professional chart review](references/professional-chart-review.md) and [Chart craft, B4XDaisyUIKit embedding & anti-slop review](references/chart-craft-and-anti-slop.md). Together they define the 3-route Creative Brief, `B4XDaisyCard` / `B4XDaisyPageScroll` embedding, v10.20 default traps, bounded `audit`/`polish`/`review`/`distill` triage, and the 0–4 Visual Quality Gate beyond API correctness.
 
 Small tasks may combine stages, but must not skip API verification or make unsupported testing claims.
 
@@ -187,7 +187,7 @@ For a substantial dashboard, Architect → Developer → Auditor is the preferre
 
 ## Core DataSet recipe
 
-This verified basic pattern is a starting point, not a substitute for checking the target installation:
+This verified starter pattern uses clean chrome, smooth trend fill, bottom X labels, and tap markers with an explicit app-matched color while omitting default-matching properties (not a substitute for checking the target installation). No single theme is mandatory—choose a custom `Palette` to match your host UI or apply any optional preset (`ApplyNightfallTheme`, `ApplyNightfallDarkTheme`, `ApplyPastelTheme`, `ApplyLibertyTheme`, `ApplyCyberpunkTheme`, or `ApplyMaterialTheme`):
 
 ```basic
 Sub Globals
@@ -202,17 +202,27 @@ Sub Activity_Create(FirstTime As Boolean)
     Chart.Title = "Monthly Visitors"
     Chart.ShowTitle = True
     Chart.XAxisPosition = Chart.XAXIS_BOTTOM
+    Chart.DrawAxisLine = False
+    Chart.DrawXGrid = False
+    Chart.GridColor = 0xFFE2E8F0
     Chart.DrawValues = False
-    Chart.XTitle = "Month"
     Chart.YTitle = "Visitors"
-    Chart.LegendEnabled = Chart.LEGEND_AUTO
+    Chart.LineWidth = 3
+    Chart.LineMode = Chart.MODE_HORIZONTAL_BEZIER
+    Chart.FillGradient = True
+    Chart.PillMarkerEnabled = True
+    Chart.AvoidFirstLastClipping = True
+    Chart.LegendEnabled = Chart.LEGEND_HIDE
 
-    Dim DS As Int = Chart.AddDataSet("Visitors", 0)
+    Dim DS As Int = Chart.AddDataSet("Visitors", 0xFF0F766E)
+    Chart.SetDataSetFillVisible(DS, True)
     Chart.AddValues(DS, Array As Double(12, 19, 15, 28, 24, 35))
     Chart.AddLabels(Array As String("Jan", "Feb", "Mar", "Apr", "May", "Jun"))
     Chart.EndUpdate
 End Sub
 ```
+
+If you apply an optional preset (`ApplyNightfallTheme` / `ApplyNightfallDarkTheme`), call it first and re-enable `Chart.LegendEnabled = Chart.LEGEND_AUTO` (or `LEGEND_SHOW`) afterward for multi-series charts. For `B4XDaisyCard` / `B4XDaisyPageScroll` dashboard hosting, see [references/chart-craft-and-anti-slop.md](references/chart-craft-and-anti-slop.md).
 
 For Visual Designer placement, add the view in the Designer and declare the generated member; do not also initialize/add a second programmatic view unless intentionally creating another chart.
 
@@ -249,6 +259,7 @@ For Visual Designer placement, add the view in the Designer and declare the gene
 - Handbook API catalog: references/handbook-api-catalog.md
 - Production workflows: references/production-workflows.md
 - Professional chart review: references/professional-chart-review.md
+- Chart craft, B4XDaisyUIKit embedding & anti-slop review: references/chart-craft-and-anti-slop.md
 - Troubleshooting: references/troubleshooting.md
 - Chart Architect mode: references/modes/chart-architect.md
 - B4A Chart Developer mode: references/modes/b4a-chart-developer.md

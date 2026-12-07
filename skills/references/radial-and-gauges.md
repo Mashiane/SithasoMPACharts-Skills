@@ -261,6 +261,7 @@ Fallbacks for older installations: use `CHART_PIE` with `MaxAngle = 180` for a s
 - **Center image missing:** load the bitmap and set `RingCenterImageSize > 0`.
 - **Dashed rings not dashed:** set `RadialDashed = True` as well as the dash lengths.
 - **Radial legend hidden:** `LEGEND_AUTO` hides it; use `LEGEND_SHOW` for multi-ring legends.
+- **Oversized gap between radial rings and bottom legend:** MPAndroidChart `PieChart` defaults (`SelectionShift = 9`, `getRequiredLegendOffset()`) plus SithasoMPACharts adding `+12` to `ExtraBottomOffset` on `LEGEND_BOTTOM` (subtracted twice in `PieRadarChartBase.getDiameter()`) shrink the rings and leave a large orphan gap (~35-45dip) above the legend. Ensure the chart-to-legend distance is just big enough (~8-16dip) by setting `SelectionShift = 0` (when non-tappable), `MinOffset = 0`, `ExtraTopOffset = 0`, `LegendDrawInside = True`, and a small `ExtraBottomOffset` (for example `6`, yielding `18dip` total reserve), then verify visually on device.
 - **Donut hole:** set `IsDonut = True` and then `HoleRadius`.
 - **Center text offset:** reset `CenterOffsetY` to `0` if the text sits off-center.
 - **Pie overload:** avoid many slices or close comparisons; rank with a horizontal bar instead.

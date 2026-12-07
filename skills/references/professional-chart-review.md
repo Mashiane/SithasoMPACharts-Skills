@@ -1,6 +1,6 @@
 # Professional chart review
 
-Use this reference when a chart must look ready for a real app, report or customer-facing demo. A chart can be API-correct and still feel unfinished. Review the whole screen and the analytical message, not only whether the plot drew.
+Use this reference when a chart must look ready for a real app, report or customer-facing demo. A chart can be API-correct and still feel unfinished. Review the whole screen and the analytical message, not only whether the plot drew. Pair this with [Chart craft, B4XDaisyUIKit embedding & anti-slop review](chart-craft-and-anti-slop.md) for the 3-route Creative Brief, bounded `audit`/`polish`/`review`/`distill` triage, and 0–4 Visual Quality Gate.
 
 ## Start with a chart brief
 
@@ -57,7 +57,7 @@ Inspect a real device/emulator render at the target phone viewport. Scroll the f
 - title, subtitle and primary takeaway are visible, uncropped and not hidden by system/activity bars;
 - plot is large enough to read and its important marks are not clipped at the edges;
 - axis titles, tick labels, units and category labels are legible and do not collide;
-- legend, notes and data-source/illustrative labels fit without covering the plot;
+- legend, notes and data-source/illustrative labels fit without covering the plot; for circular/radial/pie charts with `LEGEND_BOTTOM`, check that the distance between the outer ring/arc and the legend is just big enough (~8-16dip visual gap, balanced with top subtitle-to-arc spacing) and never leaves a large (>= 24dip) floating gap caused by `SelectionShift` (default 9dip), `getRequiredLegendOffset()`, or `+12dip` added to `ExtraBottomOffset` (which `PieRadarChartBase.getDiameter` subtracts twice);
 - colors have adequate contrast and series remain distinguishable without relying on hue alone;
 - the visual hierarchy directs attention to the intended comparison without misleading emphasis;
 - scrolling, touch gestures and system navigation remain usable;

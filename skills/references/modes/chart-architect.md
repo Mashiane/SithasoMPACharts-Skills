@@ -56,7 +56,7 @@ Before code, produce a concise specification:
 9. Expected point count and update strategy.
 10. Implementation assumptions, available wrapper capabilities and unresolved API/version checks.
 
-For a customer-facing chart or when the prompt emphasizes polish, apply the [Professional chart review](../professional-chart-review.md) before handing the specification to implementation.
+For a customer-facing chart or when the prompt emphasizes polish, apply the [Professional chart review](../professional-chart-review.md) and the 3-route Chart Creative Brief in [Chart craft, B4XDaisyUIKit embedding & anti-slop review](../chart-craft-and-anti-slop.md) before handing the specification to implementation.
 
 ## Truthfulness and visual integrity
 
